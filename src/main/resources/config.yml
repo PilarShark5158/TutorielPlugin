@@ -1,0 +1,81 @@
+# ============================================================
+#  TutoPlugin - Tutoriel interactif (Paper 26.2)
+#  Format des textes : MiniMessage (<green>, <bold>, <click>, ...)
+#  Placeholders : <joueur> <etape> <total> <titre> <prefix>
+# ============================================================
+
+# Lance automatiquement le tutoriel aux joueurs qui ne l'ont jamais terminé
+demarrer-a-la-connexion: true
+
+# Donner les récompenses de fin même si le joueur passe le tutoriel (/skiptutoriel)
+recompenses-si-skip: false
+
+# Nombre de lignes vides envoyées avant chaque étape
+lignes-vides: 2
+
+# Son joué à chaque étape (laisser vide pour désactiver)
+son: "entity.experience_orb.pickup"
+
+bossbar:
+  active: true
+  titre: "<green><bold>Tutoriel</bold> <gray>- étape <white><etape></white>/<white><total></white>"
+
+# Fin du tutoriel (récompenses données une seule fois par joueur)
+# Téléportation de fin : /tuto setpoint fin
+fin:
+  commandes: []
+  # Exemples :
+  # - "give %player% bread 16"
+  # - "eco give %player% 500"
+
+# Étapes du tutoriel (numérotées 1, 2, 3...).
+# Point de téléportation d'une étape : /tuto setpoint <numéro>
+etapes:
+  "1":
+    titre: "<gold><bold>Bienvenue !"
+    messages:
+      - "<yellow>Bienvenue sur <bold>WorldFarm</bold>, <white><joueur></white> !"
+      - "<gray>Ce tutoriel va te présenter le serveur en quelques étapes."
+  "2":
+    titre: "<green><bold>Les métiers"
+    messages:
+      - "<yellow>Choisis un métier (mineur, fermier, chasseur) pour gagner de l'argent."
+      - "<gray>Chaque métier gagne en niveau et débloque des bonus."
+  "3":
+    titre: "<aqua><bold>Vendre tes ressources"
+    messages:
+      - "<yellow>Utilise <white>/sell</white> pour vendre tes ressources."
+      - "<gray>Tape <white>/prix</white> pour connaître la valeur des objets."
+  "4":
+    titre: "<light_purple><bold>Niveaux et quêtes"
+    messages:
+      - "<yellow>Gagne de l'XP pour monter de niveau avec <white>/niveau</white>."
+      - "<gray>Les quêtes (<white>/quete</white>) te donnent des récompenses supplémentaires."
+  "5":
+    titre: "<red><bold>Caisses et classements"
+    messages:
+      - "<yellow>Ouvre des caisses avec <white>/caisse</white> grâce à tes clefs."
+      - "<gray>Compare-toi aux autres avec <white>/classement</white>."
+
+messages:
+  prefix: "<dark_gray>[<gold>Tuto</gold>]</dark_gray> "
+  entete: "<dark_gray><strikethrough>        </strikethrough> <gold><bold>Étape <etape>/<total></bold></gold> <dark_gray><strikethrough>        </strikethrough>"
+  sous-titre: "<gray>Étape <etape>/<total>"
+  navigation: "<gray>» <click:run_command:'/tuto prev'><hover:show_text:'<gray>Étape précédente'><yellow>[← Précédent]</yellow></hover></click> <click:run_command:'/tuto next'><hover:show_text:'<gray>Étape suivante'><green>[Suivant →]</green></hover></click> <click:run_command:'/skiptutoriel'><hover:show_text:'<gray>Passer le tutoriel'><red>[Passer]</red></hover></click>"
+  navigation-fin: "<gray>» <click:run_command:'/tuto prev'><hover:show_text:'<gray>Étape précédente'><yellow>[← Précédent]</yellow></hover></click> <click:run_command:'/tuto next'><hover:show_text:'<gray>Terminer le tutoriel'><green>[Terminer ✔]</green></hover></click>"
+  fin: "<prefix><green>Tutoriel terminé, bon jeu <white><joueur></white> ! <gray>Tu peux le revoir avec /tuto."
+  skip: "<prefix><yellow>Tutoriel passé. Tu peux le relancer avec <white>/tuto</white>."
+  deja-termine: "<prefix><red>Tu as déjà terminé le tutoriel. Utilise <white>/tuto restart</white> pour le revoir."
+  pas-en-cours: "<prefix><red>Tu n'es pas dans le tutoriel. Tape <white>/tuto</white> pour le lancer."
+  premiere-etape: "<prefix><red>Tu es déjà à la première étape."
+  aucune-etape: "<prefix><red>Aucune étape n'est configurée."
+  joueur-seulement: "<prefix><red>Cette commande est réservée aux joueurs."
+  pas-permission: "<prefix><red>Tu n'as pas la permission."
+  usage: "<prefix><yellow>Utilisation : /tuto [start|restart|next|prev]"
+  usage-setpoint: "<prefix><yellow>Utilisation : /tuto setpoint <numéro|fin>"
+  usage-reset: "<prefix><yellow>Utilisation : /tuto reset <joueur>"
+  etape-inconnue: "<prefix><red>Cette étape n'existe pas."
+  joueur-introuvable: "<prefix><red>Joueur introuvable."
+  reload: "<prefix><green>Configuration rechargée (<total> étapes)."
+  setpoint: "<prefix><green>Point de téléportation défini pour <white><etape></white>."
+  reset: "<prefix><green>Progression de <white><joueur></white> réinitialisée."

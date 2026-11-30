@@ -1,0 +1,28 @@
+name: TutoPlugin
+version: '${version}'
+main: fr.worldfarm.tuto.TutoPlugin
+api-version: '26.2'
+author: WorldFarm
+description: Tutoriel interactif pour les nouveaux joueurs (/tuto, /tutoriel, /skiptutoriel)
+
+commands:
+  tuto:
+    description: Lance ou reprend le tutoriel
+    aliases: [tutoriel]
+    usage: /tuto [start|restart|next|prev]
+    permission: worldfarm.tuto.use
+  skiptutoriel:
+    description: Passe le tutoriel
+    usage: /skiptutoriel
+    permission: worldfarm.tuto.skip
+
+permissions:
+  worldfarm.tuto.use:
+    description: Utiliser /tuto et /tutoriel
+    default: true
+  worldfarm.tuto.skip:
+    description: Utiliser /skiptutoriel
+    default: true
+  worldfarm.tuto.admin:
+    description: Administrer le tutoriel (reload, setpoint, reset)
+    default: op
